@@ -55,8 +55,9 @@
 **Kelompok: Warga Open Source**
 
 - Nada Nabilah (103012300202)
-- [Nama anggota 2] ([NIM])
-- [Nama anggota 3] ([NIM])
+- Hairul (103012300435)
+- Alvito Buana (103012300232)
+- Fathir Ahmad Lidzikri (103012300259)
 
 ---
 
