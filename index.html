@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRAVELINSIGHT | Indonesia Tourism Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+
+    <!-- Leaflet CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">
+            TRAVEL<span>INSIGHT</span>
+            <small class="team-name">by Warga Open Source</small>
+        </div>
+        <div class="year-badge">INDONESIA • 2025</div>
+    </header>
+    
+    <main class="container">
+
+        <section class="hero reveal">
+            <p class="eyebrow">TOURISM DATA ANALYTICS</p>
+            <h1>Explore Indonesia's<br>Tourism Landscape.</h1>
+            <p class="subtitle">
+                Discover domestic tourism patterns across 38 Indonesian provinces.
+            </p>
+        </section>
+
+        <!-- GLOBAL FILTERS -->
+        <section class="filter-panel reveal">
+            <div class="filter-item">
+                <label for="monthFilter">Explore Month</label>
+                <select id="monthFilter">
+                    <option value="all">All Months</option>
+                    <option value="Januari">January</option>
+                    <option value="Februari">February</option>
+                    <option value="Maret">March</option>
+                    <option value="April">April</option>
+                    <option value="Mei">May</option>
+                    <option value="Juni">June</option>
+                    <option value="Juli">July</option>
+                    <option value="Agustus">August</option>
+                    <option value="September">September</option>
+                    <option value="Oktober">October</option>
+                    <option value="November">November</option>
+                    <option value="Desember">December</option>
+                </select>
+            </div>
+
+            <div class="filter-item">
+                <label for="provinceFilter">Select Province</label>
+                <select id="provinceFilter">
+                    <option value="Indonesia">All Indonesia</option>
+                </select>
+            </div>
+
+            <div class="filter-item">
+                <label>Dataset Metric</label>
+                <div class="toggle-group">
+                    <button class="metric-btn active" data-metric="trips">
+                        Trips
+                    </button>
+                    <button class="metric-btn" data-metric="share">
+                        Share (%)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- KPI -->
+        <section class="kpi-grid reveal">
+            <div class="kpi-card">
+                <p>Total Domestic Trips</p>
+                <h2 id="totalTrips">Loading...</h2>
+                <span>Indonesia, 2025</span>
+            </div>
+
+            <div class="kpi-card">
+                <p>Provinces Covered</p>
+                <h2 id="totalProvinces">Loading...</h2>
+                <span>38 provinces</span>
+            </div>
+
+            <div class="kpi-card">
+                <p>Top Destination</p>
+                <h2 id="topProvince">Loading...</h2>
+                <span id="topProvinceTrips">Annual trips</span>
+            </div>
+
+            <div class="kpi-card">
+                <p>Peak Month</p>
+                <h2 id="peakMonth">Loading...</h2>
+                <span>Highest monthly trips</span>
+            </div>
+        </section>
+
+        <!-- MAP -->
+        <section class="chart-card reveal">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">GEOGRAPHICAL INSIGHT</p>
+                    <h2>Indonesia Tourism Map</h2>
+                    <p id="mapSubtitle">
+                        Explore tourism distribution across provinces.
+                    </p>
+                </div>
+            </div>
+
+            <div id="indonesiaMap"></div>
+
+            <div class="map-legend">
+                <span>Lower trips</span>
+                <div class="legend-gradient"></div>
+                <span>Higher trips</span>
+            </div>
+        </section>
+
+        <!-- MONTHLY TREND -->
+        <section class="chart-card reveal">
+            <p class="eyebrow">MONTHLY OVERVIEW</p>
+            <h2>Monthly Tourism Trend</h2>
+            <p>Track changes in domestic tourism throughout the year.</p>
+
+            <div class="chart-container large-chart">
+                <canvas id="monthlyChart"></canvas>
+            </div>
+        </section>
+
+        <!-- CHART GRID -->
+        <section class="chart-grid">
+
+            <div class="chart-card reveal">
+                <p class="eyebrow">DESTINATION RANKING</p>
+                <h2>Top 10 Provinces</h2>
+                <p>Provinces ranked by tourism trips.</p>
+
+                <div class="chart-container">
+                    <canvas id="topChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card reveal">
+                <p class="eyebrow">TOURISM CONTRIBUTION</p>
+                <h2>Tourism Distribution</h2>
+                <p>Top 5 provinces compared with other provinces.</p>
+
+                <div class="chart-container doughnut-container">
+                    <canvas id="distributionChart"></canvas>
+                </div>
+            </div>
+
+            <!-- NEW CHART 4 -->
+            <div class="chart-card reveal">
+                <p class="eyebrow">MONTHLY RANKING</p>
+                <h2>Most Visited Provinces</h2>
+                <p id="rankingSubtitle">Top provinces in the selected month.</p>
+
+                <div class="chart-container">
+                    <canvas id="monthlyRankingChart"></canvas>
+                </div>
+            </div>
+
+            <!-- NEW CHART 5 -->
+            <div class="chart-card reveal">
+                <p class="eyebrow">PROVINCE COMPARISON</p>
+                <h2>Top 5 Monthly Trends</h2>
+                <p>Compare monthly tourism patterns across leading provinces.</p>
+
+                <div class="chart-container">
+                    <canvas id="provinceTrendChart"></canvas>
+                </div>
+            </div>
+
+        </section>
+        
+        <footer>
+            <p>
+                Statistical Data:
+                <a href="https://www.bps.go.id/" target="_blank">
+                    Badan Pusat Statistik (BPS)
+                </a>
+            </p>
+
+            <p>
+                Geographic Boundaries:
+                <a href="https://github.com/dmxsan/indonesia-admin-boundaries"
+                target="_blank">
+                    Indonesia GeoJSON
+                </a>
+            </p>
+
+            <p>TRAVELINSIGHT © 2025</p>
+
+            <div class="footer-team">
+                Developed by <strong>Warga Open Source</strong>
+                <span>Data Visualization Project · Telkom University</span>
+            </div>
+        </footer>
+
+    </main>
+
+</body>
+</html>
