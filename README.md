@@ -1,64 +1,66 @@
 # TRAVELINSIGHT – Indonesia Tourism Dashboard
 
-TRAVELINSIGHT is an interactive data visualization dashboard that presents domestic tourism trips across 38 provinces in Indonesia throughout 2025.
+> TRAVELINSIGHT is an interactive data visualization dashboard that presents domestic tourism trips across 38 provinces in Indonesia throughout 2025, based on official data from Badan Pusat Statistik (BPS).
 
-This project was developed as part of the Data Visualization course at Telkom University by **Warga Open Source**.
+🌐 **Demo:** https://travelinsight.vercel.app/
 
-## Features
+## Isi Dashboard
 
-- **Tourism Overview** – Displays key statistics about domestic tourism trips in Indonesia.
-- **Monthly Tourism Trend** – Visualizes changes in domestic tourism trips throughout the year.
-- **Top 10 Destinations** – Shows the provinces with the highest number of domestic tourism trips.
-- **Tourism Distribution** – Presents the distribution of tourism trips across provinces.
-- **Interactive Map** – Displays tourism distribution geographically across Indonesia.
-- **Province Filter** – Allows users to explore tourism data for a selected province.
-- **Month Filter** – Enables monthly data exploration.
-- **Metric Toggle** – Switches between total trips and percentage share.
+- **Monthly Tourism Trend:** Menampilkan tren jumlah perjalanan wisatawan nusantara setiap bulan sepanjang tahun 2025.
+- **Top 10 Destinations:** Menampilkan 10 provinsi dengan jumlah perjalanan wisatawan nusantara tertinggi.
+- **Tourism Distribution:** Memvisualisasikan distribusi perjalanan wisatawan nusantara berdasarkan provinsi.
+- **Monthly Top 10 Provinces:** Menampilkan 10 provinsi dengan jumlah perjalanan tertinggi pada bulan yang dipilih.
+- **Top 5 Monthly Trends:** Membandingkan tren perjalanan bulanan dari 5 provinsi teratas.
+- **Interactive Map:** Menampilkan persebaran perjalanan wisatawan nusantara secara geografis di Indonesia.
+- **Fitur Interaktif:** Tooltip, filter provinsi, filter bulan, pemilihan wilayah pada peta, dan toggle antara jumlah perjalanan dan persentase.
+- **Animasi:** Entrance animation pada dashboard dan visualisasi chart.
 
-## Dataset
+## Sumber Data
 
-The dashboard uses official data from **Badan Pusat Statistik (BPS)**:
+- **Nama dataset:** Jumlah Perjalanan Wisatawan Nusantara Menurut Provinsi Tujuan, 2025.
+- **Sumber:** Badan Pusat Statistik (BPS).
+- **Cakupan:** 38 provinsi di Indonesia.
+- **Periode:** Januari–Desember 2025.
+- **URL sumber:** https://www.bps.go.id/id/statistics-table/2/MjIwMSMy/jumlah-perjalanan-wisatawan-nusantara-menurut-provinsi-tujuan.html
 
-- Dataset: Jumlah Perjalanan Wisatawan Nusantara Menurut Provinsi Tujuan, 2025
-- Coverage: 38 provinces in Indonesia
-- Period: January–December 2025
-- Source: [BPS Indonesia](https://www.bps.go.id/id/statistics-table/2/MjIwMSMy/jumlah-perjalanan-wisatawan-nusantara-menurut-provinsi-tujuan.html)
+## Cara Jalankan di Lokal
 
-## Technologies Used
+1. Clone repository ini:
+   ```bash
+   git clone https://github.com/NadaNabilah03/travelinsight.git
+   ```
 
-- HTML5
-- CSS3
-- JavaScript
-- Chart.js
-- Leaflet.js
-- OpenStreetMap
-- GeoJSON
-- Vercel
+2. Masuk ke folder proyek:
+   ```bash
+   cd travelinsight
+   ```
 
-## Project Structure
+3. Buka folder proyek menggunakan Visual Studio Code.
 
-```text
-travelinsight/
-├── index.html
-├── style.css
-├── script.js
-└── data/
-    └── dashboard_data.json
-```
+4. Jalankan `index.html` menggunakan ekstensi **Live Server**.
 
-## Live Demo
+5. Dashboard akan terbuka di browser melalui alamat lokal yang disediakan Live Server.
 
-Access the deployed dashboard here:
+## Teknologi
 
-**[TRAVELINSIGHT – Live Demo](MASUKKAN_URL_VERCEL_KAMU)**
+- **Chart.js** – Visualisasi data dalam bentuk grafik.
+- **Leaflet.js** – Pembuatan peta interaktif.
+- **HTML5, CSS3, JavaScript** – Pengembangan antarmuka dan fungsionalitas dashboard.
+- **OpenStreetMap** – Penyedia peta dasar.
+- **GeoJSON** – Data batas wilayah provinsi.
+- **Vercel** – Deployment dashboard.
 
-## Team
+## Anggota
 
-**Warga Open Source**
+**Kelompok: Warga Open Source**
 
-Data Visualization Project  
-Telkom University
+- Nada Nabilah (103012300202)
+- [Nama anggota 2] ([NIM])
+- [Nama anggota 3] ([NIM])
 
 ---
 
 © 2026 TRAVELINSIGHT – Warga Open Source
+
+Data Visualization Project  
+Telkom University
