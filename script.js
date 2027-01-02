@@ -164,7 +164,10 @@ function commonTooltip() {
     return {
         callbacks: {
             label: context => {
-                const value = context.parsed.y ?? context.parsed.x ?? context.raw;
+                const value = context.chart.options.indexAxis === "y"
+                    ? context.parsed.x
+                    : context.parsed.y ?? context.raw;
+
                 return " " + formatMetric(value);
             }
         }
@@ -292,7 +295,7 @@ function createTopChart() {
         {
             type: "bar",
             data: {
-                labels: ranking.map(item => item.name),
+                labels: ranking.map((item, i) => `${i + 1}. ${item.name}`),
                 datasets: [{
                     data: ranking.map(item => item.value),
                     backgroundColor: [
