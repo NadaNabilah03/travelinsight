@@ -736,35 +736,32 @@ async function initializeMap() {
                 });
 
                 layer.on("click", function (event) {
-
+                
                     if (event.originalEvent?.target?.blur) {
                         event.originalEvent.target.blur();
                     }
-
+                
                     const geoName = normalizeProvinceName(
                         getProvinceFromFeature(feature)
                     );
-
+                
                     const match = dashboardData.provinceData.find(
                         province =>
                             normalizeProvinceName(province.Provinsi) === geoName
                     );
-
-                    console.log("Provinsi diklik:", getProvinceFromFeature(feature));
-                    console.log("Nama normalisasi:", geoName);
-                    console.log("Data BPS ditemukan:", match);
-
+                
                     if (!match) {
                         console.warn("Data provinsi tidak ditemukan:", geoName);
                         return;
                     }
-
-                    selectedProvince = match.Provinsi;
-
+                
                     const filter = document.getElementById("provinceFilter");
-                    filter.value = match.Provinsi;
-
-                    updateMap();
+                
+                    // Klik provinsi yang sama lagi = batal pilih
+                    filter.value = selectedProvince === match.Provinsi
+                        ? "Indonesia"
+                        : match.Provinsi;
+                
                     filter.dispatchEvent(new Event("change"));
                 });
             }
@@ -846,7 +843,14 @@ function setupFilters() {
         .addEventListener("change", updateAllVisualizations);
 
     document.getElementById("provinceFilter")
-        .addEventListener("change", updateMonthlyChart);
+    .addEventListener("change", event => {
+        const value = event.target.value;
+
+        selectedProvince = value === "Indonesia" ? null : value;
+
+        updateMonthlyChart();
+        updateMap();
+    });
 
     document.querySelectorAll(".metric-btn").forEach(button => {
         button.addEventListener("click", () => {
