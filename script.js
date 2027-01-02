@@ -420,7 +420,7 @@ function createMonthlyRankingChart() {
         {
             type: "bar",
             data: {
-                labels: ranking.map(item => item.name),
+                labels: ranking.map((item, i) => `${i + 1}. ${item.name}`),
                 datasets: [{
                     label: "Tourism Trips",
                     data: ranking.map(item => item.value),
@@ -821,7 +821,7 @@ function updateMonthlyChart() {
 function updateRankingChart() {
     const ranking = getMonthlyRanking();
 
-    charts.ranking.data.labels = ranking.map(item => item.name);
+    charts.ranking.data.labels = ranking.map((item, i) => `${i + 1}. ${item.name}`);
     charts.ranking.data.datasets[0].data =
         ranking.map(item => item.value);
 
@@ -868,7 +868,7 @@ function setupFilters() {
 
             // Update charts affected by the metric
             const top = getAnnualRanking();
-            charts.top.data.labels = top.map(item => item.name);
+            charts.top.data.labels = top.map((item, i) => `${i + 1}. ${item.name}`);
             charts.top.data.datasets[0].data = top.map(item => item.value);
             charts.top.update();
 
